@@ -42,6 +42,7 @@ func main() {
 					},
 				},
 			},
+			Tools: []openai.ChatCompletionToolUnionParam{{}},
 		},
 	)
 	if err != nil {
