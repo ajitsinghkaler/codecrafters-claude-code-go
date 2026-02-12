@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
@@ -66,6 +67,18 @@ func main() {
 	}
 	if len(resp.Choices) == 0 {
 		panic("No choices in response")
+	}
+
+	if len(resp.Choices[0].Message.ToolCalls) > 0 {
+		var result map[string]any
+
+		fmt.Println(resp.Choices[0].Message.ToolCalls[0].Function.Name)
+		err := json.Unmarshal([]byte(resp.Choices[0].Message.ToolCalls[0].Function.Arguments), &result)
+
+		if err != nil {
+			fmt.Println("An error occured while unmarshalling")
+		}
+
 	}
 
 	// You can use print statements as follows for debugging, they'll be visible when running tests.
