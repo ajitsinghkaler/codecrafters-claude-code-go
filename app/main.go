@@ -70,11 +70,16 @@ func main() {
 	}
 
 	if len(resp.Choices[0].Message.ToolCalls) > 0 {
-		var result map[string]any
+		var result map[string]string
 
-		fmt.Println(resp.Choices[0].Message.ToolCalls[0].Function.Name)
+		toolName := resp.Choices[0].Message.ToolCalls[0].Function.Name
 		err := json.Unmarshal([]byte(resp.Choices[0].Message.ToolCalls[0].Function.Arguments), &result)
 
+		if toolName == "Read" {
+			content, _ := os.ReadFile(result["file_path"])
+
+			fmt.Println(string(content))
+		}
 		if err != nil {
 			fmt.Println("An error occured while unmarshalling")
 		}
